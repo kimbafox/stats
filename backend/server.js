@@ -30,4 +30,4 @@ http.createServer(async(req,res)=>{
     if(!file.startsWith(root+path.sep)||!types[path.extname(file)]){json(res,404,{error:'No encontrado'});return}
     const content=await fs.readFile(file);res.writeHead(200,{'Content-Type':types[path.extname(file)]});res.end(content);
   }catch(e){json(res,e.code==='ENOENT'?404:500,{error:'No se pudo completar la solicitud'})}
-}).listen(process.env.PORT||3000,'127.0.0.1',()=>console.log('Personaje Stack: http://localhost:'+(process.env.PORT||3000)));
+}).listen(process.env.PORT||3000,'0.0.0.0',()=>console.log('Personaje Stack: http://localhost:'+(process.env.PORT||3000)));
